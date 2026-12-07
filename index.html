@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devinka &amp; Dishan — Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF9F5',
+            ivory: '#F3EFE6',
+            ivoryDeep: '#EAE3D5',
+            charcoal: '#23201E',
+            charcoalSoft: '#5A534C',
+            antiqueGold: '#A8874A',
+            goldBright: '#CFAF70',
+            goldDeep: '#7D612E',
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-cream: #FBF9F5;
+      --bg-ivory: #F3EFE6;
+      --ink-charcoal: #23201E;
+      --ink-soft: #5A534C;
+      --gold-antique: #A8874A;
+      --gold-light: #CFAF70;
+      --gold-dark: #7D612E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--ink-charcoal);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      -webkit-tap-highlight-color: transparent;
+      background-image:
+        radial-gradient(rgba(168, 135, 74, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, #FDFBF7 0%, #F3EFE6 52%, #EAE2D3 100%);
+      background-size: 26px 26px, 100% 100%;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .foil-text {
+      background: linear-gradient(
+        125deg,
+        #7B5E2B 0%,
+        #B99756 30%,
+        #DEC286 52%,
+        #A8874A 75%,
+        #765927 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .editorial-surface {
+      background: linear-gradient(180deg, #FDFBF8 0%, #FBF9F5 100%);
+      box-shadow:
+        0 20px 55px -20px rgba(35, 32, 30, 0.14),
+        0 4px 14px rgba(168, 135, 74, 0.1),
+        inset 0 0 0 1px rgba(168, 135, 74, 0.25);
+    }
+
+    /* 3D Envelope Stage & Layer Transitions */
+    .stage-3d {
+      perspective: 1600px;
+    }
+
+    .envelope-shell {
+      transform-style: preserve-3d;
+      transition:
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease;
+    }
+
+    .envelope-shell.is-dismissed {
+      transform: translateY(34px) scale(0.95);
+      opacity: 0;
+    }
+
+    .flap-3d {
+      transform-origin: 50% 0%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.32, 1.18, 0.56, 1);
+      backface-visibility: hidden;
+    }
+
+    .flap-3d.is-lifted {
+      transform: rotateX(-166deg);
+    }
+
+    .wax-medallion {
+      transition:
+        transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.42s ease;
+      box-shadow:
+        0 10px 22px rgba(35, 32, 30, 0.25),
+        inset 0 2px 4px rgba(255, 246, 218, 0.65),
+        inset 0 -3px 6px rgba(72, 52, 17, 0.58);
+    }
+
+    .wax-medallion:not(.is-unsealed) {
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+
+    .wax-medallion.is-unsealed {
+      transform: translate(-50%, -50%) scale(1.28) rotate(16deg);
+      opacity: 0;
+    }
+
+    .sliding-stationery {
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sliding-stationery.is-emerging {
+      transform: translateY(-28px);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .gentle-float {
+      animation: gentleFloat 2.6s ease-in-out infinite;
+    }
+
+    /* Editorial Scroll Reveal */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start antialiased selection:bg-antiqueGold/20 selection:text-charcoal">
+
+  <!-- ===================================================================== -->
+  <!-- TOP EDITORIAL BAR (Music Play/Pause Toggle + Quick Jump Actions)      -->
+  <!-- ===================================================================== -->
+  <header class="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-2 z-30">
+    <button
+      id="audioToggleBtn"
+      type="button"
+      aria-pressed="false"
+      aria-label="Play or pause romantic wedding music"
+      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream/90 hover:bg-ivory border border-antiqueGold/40 text-charcoal font-sans text-[11px] uppercase tracking-[0.16em] shadow-sm active:scale-[0.98] transition"
+    >
+      <!-- Music / Play / Pause Icons -->
+      <svg id="audioIconPaused" class="w-3.5 h-3.5 text-antiqueGold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <svg id="audioIconPlaying" class="w-3.5 h-3.5 text-goldDeep shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="5" width="4" height="14" rx="1" />
+        <rect x="14" y="5" width="4" height="14" rx="1" />
+      </svg>
+      <span id="audioLabel">Play Music</span>
+    </button>
+
+    <div id="openedNavActions" class="hidden items-center gap-2">
+      <a
+        href="#timelineSection"
+        class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-cream/90 hover:bg-ivory border border-antiqueGold/35 text-charcoal font-sans text-[11px] uppercase tracking-[0.16em] transition"
+      >
+        Evening
+      </a>
+      <a
+        href="#rsvpSection"
+        class="inline-flex items-center px-4 py-2 rounded-full bg-antiqueGold hover:bg-goldDeep text-cream font-sans text-[11px] uppercase tracking-[0.16em] font-medium shadow-sm active:scale-[0.98] transition"
+      >
+        RSVP
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. 3D WAX-SEALED ENVELOPE OPENING SEQUENCE                           -->
+  <!-- ===================================================================== -->
+  <section
+    id="envelopeHero"
+    aria-label="Wax-Sealed Wedding Envelope"
+    class="stage-3d w-full max-w-xl mx-auto px-4 sm:px-6 min-h-[78vh] flex flex-col items-center justify-center py-6"
+  >
+    <p class="font-display text-[11px] sm:text-xs tracking-[0.28em] uppercase text-goldDeep mb-4 text-center">
+      Devinka &amp; Dishan &bull; 26 December 2026
+    </p>
+
+    <div
+      id="envelopeShell"
+      role="button"
+      tabindex="0"
+      aria-label="Tap to Open wedding invitation from Devinka Stelin and Dishan Fernando"
+      class="envelope-shell relative w-full max-w-[340px] sm:max-w-[365px] aspect-[4/5.25] cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-antiqueGold rounded-2xl"
+    >
+      <!-- Envelope Back & Interior -->
+      <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-[#FCFBF7] via-[#F4EFE4] to-[#E9E0CF] border border-antiqueGold/45 shadow-[0_26px_55px_-16px_rgba(35,32,30,0.24)] overflow-hidden">
+        <div class="absolute inset-3 rounded-xl border border-antiqueGold/20 pointer-events-none"></div>
+
+        <!-- Emerging Card Preview Inside Envelope -->
+        <div
+          id="emergingCard"
+          class="sliding-stationery absolute inset-x-4 top-7 bottom-4 rounded-xl bg-cream border border-antiqueGold/35 shadow-inner flex flex-col items-center justify-center px-4 text-center"
+        >
+          <span class="font-display text-[10px] tracking-[0.24em] uppercase text-goldDeep mb-1.5">
+            Celebrate Our Marriage
+          </span>
+          <span class="font-display text-lg sm:text-xl tracking-[0.12em] foil-text font-semibold leading-tight">
+            DEVINKA &amp; DISHAN
+          </span>
+          <span class="font-editorial italic text-sm text-charcoalSoft mt-1.5">
+            The Dusk Lagoon, Negombo
+          </span>
+        </div>
+
+        <!-- Side & Bottom Pocket Folds -->
+        <svg viewBox="0 0 400 525" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+          <polygon points="0,0 212,276 0,525" fill="#F5F0E5" stroke="#B69658" stroke-opacity="0.35" stroke-width="1.2" />
+          <polygon points="400,0 188,276 400,525" fill="#EFE9DC" stroke="#B69658" stroke-opacity="0.35" stroke-width="1.2" />
+          <polygon points="0,525 200,264 400,525" fill="#F8F4EC" stroke="#A8874A" stroke-opacity="0.45" stroke-width="1.4" />
+        </svg>
+      </div>
+
+      <!-- 3D Lifting Top Flap -->
+      <div
+        id="envelopeFlap3D"
+        class="flap-3d absolute top-0 left-0 right-0 h-[56%] z-20 pointer-events-none"
+      >
+        <svg viewBox="0 0 400 294" class="w-full h-full drop-shadow-[0_6px_12px_rgba(35,32,30,0.12)]" preserveAspectRatio="none">
+          <path
+            d="M 0,0 L 400,0 L 400,12 Q 200,286 200,286 Q 200,286 0,12 Z"
+            fill="#FAF7F0"
+            stroke="#A8874A"
+            stroke-opacity="0.52"
+            stroke-width="1.5"
+          />
+          <path
+            d="M 16,12 L 384,12 Q 200,258 200,258 Q 200,258 16,12 Z"
+            fill="none"
+            stroke="#B69658"
+            stroke-opacity="0.28"
+            stroke-width="1"
+          />
+        </svg>
+      </div>
+
+      <!-- Botanical Antique Gold Wax Seal -->
+      <div
+        id="waxSealMedallion"
+        class="wax-medallion absolute left-1/2 top-[49%] z-30 w-20 h-20 rounded-full flex items-center justify-center bg-gradient-to-br from-[#D7B97B] via-[#A8874A] to-[#775B28] border-2 border-[#E9D5A8]/80"
+      >
+        <div class="w-16 h-16 rounded-full border border-[#5D4416]/55 flex items-center justify-center bg-gradient-to-tl from-[#8E7037] via-[#B89656] to-[#CFAF70]/85">
+          <!-- Botanical Olive / Leaf Sprig SVG -->
+          <svg viewBox="0 0 64 64" class="w-11 h-11 text-[#513A11]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 52 C32 38, 32 24, 32 12" />
+            <path d="M32 42 C24 41, 18 36, 17 30 C23 30, 29 34, 32 42 Z" fill="currentColor" fill-opacity="0.24" />
+            <path d="M32 32 C23 30, 17 25, 17 19 C23 20, 29 24, 32 32 Z" fill="currentColor" fill-opacity="0.24" />
+            <path d="M32 22 C26 20, 22 16, 22 12 C26 13, 30 16, 32 22 Z" fill="currentColor" fill-opacity="0.24" />
+            <path d="M32 42 C40 41, 46 36, 47 30 C41 30, 35 34, 32 42 Z" fill="currentColor" fill-opacity="0.24" />
+            <path d="M32 32 C41 30, 47 25, 47 19 C41 20, 35 24, 32 32 Z" fill="currentColor" fill-opacity="0.24" />
+            <path d="M32 22 C38 20, 42 16, 42 12 C38 13, 34 16, 32 22 Z" fill="currentColor" fill-opacity="0.24" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="tapPrompt" class="gentle-float mt-6 flex flex-col items-center gap-1 text-center">
+      <button
+        id="tapToOpenTrigger"
+        type="button"
+        class="font-display text-xs tracking-[0.26em] uppercase text-goldDeep font-semibold px-4 py-1.5 rounded-full bg-cream/80 border border-antiqueGold/35 hover:bg-cream transition"
+      >
+        Tap to Open
+      </button>
+      <p class="font-editorial italic text-sm text-charcoalSoft mt-1">
+        Unseal the botanical emblem to view the invitation
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CONVITLY-INSPIRED EDITORIAL STORYTELLING FLOW                     -->
+  <!-- ===================================================================== -->
+  <main
+    id="editorialStory"
+    aria-label="Wedding Invitation Story"
+    class="hidden w-full max-w-2xl mx-auto px-4 sm:px-6 pb-16 space-y-8 sm:space-y-10"
+  >
+    <!-- HERO & INVITATION CARD -->
+    <section
+      aria-labelledby="coupleHeading"
+      class="reveal-block editorial-surface rounded-3xl px-6 py-10 sm:px-12 sm:py-14 text-center relative overflow-hidden"
+    >
+      <!-- Subtle Gold Corner Frames -->
+      <div class="w-14 h-14 border-t border-l border-antiqueGold/35 rounded-tl-2xl absolute top-4 left-4 pointer-events-none"></div>
+      <div class="w-14 h-14 border-t border-r border-antiqueGold/35 rounded-tr-2xl absolute top-4 right-4 pointer-events-none"></div>
+      <div class="w-14 h-14 border-b border-l border-antiqueGold/35 rounded-bl-2xl absolute bottom-4 left-4 pointer-events-none"></div>
+      <div class="w-14 h-14 border-b border-r border-antiqueGold/35 rounded-br-2xl absolute bottom-4 right-4 pointer-events-none"></div>
+
+      <p class="font-display text-[11px] tracking-[0.28em] uppercase text-goldDeep mb-4">
+        Save the Date &amp; Invitation
+      </p>
+
+      <blockquote class="font-editorial italic text-lg sm:text-xl leading-relaxed text-charcoalSoft max-w-md mx-auto">
+        &ldquo;Some journeys lead us to places,
+        <br />
+        the most beautiful ones lead us to each other.&rdquo;
+      </blockquote>
+
+      <!-- Gold Diamond Rule -->
+      <div class="flex items-center justify-center gap-3 my-7">
+        <span class="w-16 h-[1px] bg-antiqueGold/45"></span>
+        <span class="w-2 h-2 rotate-45 bg-antiqueGold/80 inline-block"></span>
+        <span class="w-16 h-[1px] bg-antiqueGold/45"></span>
+      </div>
+
+      <p class="font-display text-[11px] sm:text-xs tracking-[0.24em] uppercase text-goldDeep mb-6">
+        Together With Our Families
+      </p>
+
+      <div id="coupleHeading" class="space-y-5">
+        <div>
+          <h1 class="font-display text-2xl sm:text-4xl tracking-[0.12em] uppercase foil-text font-semibold leading-tight">
+            DEVINKA STELIN
+          </h1>
+          <p class="font-editorial italic text-base sm:text-lg text-charcoalSoft mt-1">
+            Daughter of Mr. Niral Nandana &amp; Mrs. Rani Gomes
+          </p>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 py-1">
+          <span class="w-16 h-[1px] bg-antiqueGold/40"></span>
+          <span class="font-script text-3xl sm:text-4xl text-antiqueGold leading-none">&amp;</span>
+          <span class="w-16 h-[1px] bg-antiqueGold/40"></span>
+        </div>
+
+        <div>
+          <h2 class="font-display text-2xl sm:text-4xl tracking-[0.12em] uppercase foil-text font-semibold leading-tight">
+            DISHAN FERNANDO
+          </h2>
+          <p class="font-editorial italic text-base sm:text-lg text-charcoalSoft mt-1">
+            Son of the Late Mr. Shantha Fernando &amp; Mrs. Rose Malee Peiris
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-7 border-t border-antiqueGold/20">
+        <p class="font-display text-[11px] tracking-[0.24em] uppercase text-goldDeep">
+          Joyfully Invite You To
+        </p>
+        <p class="font-script text-4xl sm:text-5xl foil-text my-2.5 leading-tight">
+          Celebrate Our Marriage
+        </p>
+        <p class="font-display text-[11px] tracking-[0.22em] uppercase text-goldDeep">
+          And The Beginning Of Our Forever
+        </p>
+      </div>
+
+      <!-- Date & Time Block -->
+      <div class="mt-8 pt-7 border-t border-antiqueGold/20">
+        <p class="font-display text-xs tracking-[0.26em] uppercase text-goldDeep">
+          Saturday
+        </p>
+        <p class="font-display text-2xl sm:text-3xl tracking-[0.16em] text-charcoal font-medium mt-1">
+          26 | 12 | 2026
+        </p>
+        <p class="font-display text-sm sm:text-base tracking-[0.22em] uppercase text-goldDeep mt-1.5">
+          At 4:30 PM
+        </p>
+
+        <!-- Live Countdown -->
+        <div class="mt-7 max-w-md mx-auto">
+          <p class="font-sans text-[10px] uppercase tracking-[0.22em] text-charcoalSoft mb-3">
+            Counting Down to Saturday, 26 December 2026 &bull; 4:30 PM (+05:30)
+          </p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3">
+            <div class="rounded-2xl bg-ivory border border-antiqueGold/35 py-3 px-2">
+              <div id="daysVal" class="font-display text-xl sm:text-2xl font-semibold text-charcoal">00</div>
+              <div class="font-sans text-[10px] uppercase tracking-[0.18em] text-goldDeep mt-0.5">Days</div>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-antiqueGold/35 py-3 px-2">
+              <div id="hoursVal" class="font-display text-xl sm:text-2xl font-semibold text-charcoal">00</div>
+              <div class="font-sans text-[10px] uppercase tracking-[0.18em] text-goldDeep mt-0.5">Hours</div>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-antiqueGold/35 py-3 px-2">
+              <div id="minsVal" class="font-display text-xl sm:text-2xl font-semibold text-charcoal">00</div>
+              <div class="font-sans text-[10px] uppercase tracking-[0.18em] text-goldDeep mt-0.5">Mins</div>
+            </div>
+            <div class="rounded-2xl bg-ivory border border-antiqueGold/35 py-3 px-2">
+              <div id="secsVal" class="font-display text-xl sm:text-2xl font-semibold text-charcoal">00</div>
+              <div class="font-sans text-[10px] uppercase tracking-[0.18em] text-goldDeep mt-0.5">Secs</div>
+            </div>
+          </div>
+          <p id="countdownCaption" class="font-editorial italic text-sm text-charcoalSoft mt-2.5">
+            Gather by the lagoon as dusk settles in Negombo
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHERE WE CELEBRATE SECTION -->
+    <section
+      aria-labelledby="venueHeading"
+      class="reveal-block editorial-surface rounded-3xl px-6 py-9 sm:px-12 sm:py-12 text-center"
+    >
+      <p class="font-display text-[11px] tracking-[0.26em] uppercase text-goldDeep mb-2">
+        The Setting
+      </p>
+      <h2 id="venueHeading" class="font-script text-4xl sm:text-5xl foil-text leading-tight">
+        Where We Celebrate
+      </h2>
+
+      <div class="flex items-center justify-center gap-3 my-5">
+        <span class="w-14 h-[1px] bg-antiqueGold/40"></span>
+        <span class="w-2 h-2 rotate-45 bg-antiqueGold/75 inline-block"></span>
+        <span class="w-14 h-[1px] bg-antiqueGold/40"></span>
+      </div>
+
+      <p class="font-display text-xl sm:text-2xl tracking-[0.14em] uppercase text-charcoal font-medium">
+        The Dusk Lagoon
+      </p>
+      <p class="font-display text-xs sm:text-sm tracking-[0.22em] uppercase text-goldDeep mt-1">
+        Negombo, Sri Lanka
+      </p>
+      <p class="font-editorial italic text-base sm:text-lg text-charcoalSoft max-w-md mx-auto mt-3 leading-relaxed">
+        Love, laughter and beautiful memories, with our favourite people under the stars.
+      </p>
+
+      <div class="mt-6">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=The+Dusk+Lagoon+Negombo+Sri+Lanka"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-ivory hover:bg-ivoryDeep border border-antiqueGold/55 text-charcoal font-sans text-xs uppercase tracking-[0.18em] font-medium shadow-sm active:scale-[0.98] transition"
+        >
+          <svg class="w-4 h-4 text-goldDeep shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>View on Google Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- "THE EVENING UNFOLDS" TIMELINE SECTION -->
+    <section
+      id="timelineSection"
+      aria-labelledby="timelineHeading"
+      class="reveal-block editorial-surface rounded-3xl px-5 py-10 sm:px-11 sm:py-12 relative overflow-hidden"
+    >
+      <div class="text-center mb-9">
+        <p class="font-display text-xs tracking-[0.26em] uppercase text-charcoalSoft">
+          THE EVENING
+        </p>
+
+        <div class="flex items-center justify-center gap-3 my-1">
+          <span class="w-9 h-[1px] bg-antiqueGold/55"></span>
+          <h2 id="timelineHeading" class="font-script text-4xl sm:text-5xl foil-text leading-none">
+            Unfolds
+          </h2>
+          <span class="w-9 h-[1px] bg-antiqueGold/55"></span>
+        </div>
+
+        <div class="flex items-center justify-center gap-2 mt-2.5 mb-3">
+          <span class="w-20 h-[1px] bg-antiqueGold/40"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-antiqueGold/75 inline-block"></span>
+          <span class="w-20 h-[1px] bg-antiqueGold/40"></span>
+        </div>
+
+        <p class="font-editorial italic text-base sm:text-lg text-charcoal">
+          Beautiful moments with our favourite people.
+        </p>
+      </div>
+
+      <!-- Vertical Gold Timeline Spine -->
+      <div class="relative max-w-lg mx-auto">
+        <div
+          class="absolute top-3 bottom-3 left-[37%] sm:left-[34%] w-[1.5px] bg-gradient-to-b from-antiqueGold/35 via-antiqueGold to-antiqueGold/35"
+          aria-hidden="true"
+        ></div>
+
+        <ol id="eveningTimelineList" class="space-y-6 sm:space-y-7 relative z-10"></ol>
+      </div>
+    </section>
+
+    <!-- KINDLY REPLY (RSVP) SECTION -->
+    <section
+      id="rsvpSection"
+      aria-labelledby="rsvpHeading"
+      class="reveal-block editorial-surface rounded-3xl px-6 py-10 sm:px-12 sm:py-12"
+    >
+      <div class="text-center mb-7">
+        <p class="font-display text-[11px] tracking-[0.26em] uppercase text-goldDeep mb-2">
+          Kindly Reply By 15 December 2026
+        </p>
+        <h2 id="rsvpHeading" class="font-script text-4xl sm:text-5xl foil-text leading-tight">
+          Kindly Reply
+        </h2>
+        <p class="font-display text-xs tracking-[0.2em] uppercase text-charcoal mt-2">
+          Devinka &bull; 0761520347
+        </p>
+      </div>
+
+      <form id="rsvpForm" class="max-w-md mx-auto space-y-5">
+        <!-- Guest Name -->
+        <div>
+          <label for="guestNameInput" class="block font-sans text-[11px] uppercase tracking-[0.18em] text-charcoalSoft mb-1.5">
+            Your Name(s)
+          </label>
+          <input
+            id="guestNameInput"
+            name="guestName"
+            type="text"
+            required
+            placeholder="e.g., Tharindu & Maya Perera"
+            class="w-full rounded-xl bg-ivory/80 focus:bg-cream border border-antiqueGold/45 focus:border-goldDeep px-4 py-3 font-editorial text-lg text-charcoal placeholder:text-charcoalSoft/55 focus:outline-none transition"
+          />
+        </div>
+
+        <!-- Attending / Declining Toggle -->
+        <div>
+          <span class="block font-sans text-[11px] uppercase tracking-[0.18em] text-charcoalSoft mb-2">
+            Will You Be Joining Us?
+          </span>
+          <div class="grid grid-cols-2 gap-3" role="group" aria-label="Attendance choice">
+            <button
+              id="attendYesBtn"
+              type="button"
+              aria-pressed="true"
+              class="py-3 px-3 rounded-xl border border-antiqueGold bg-antiqueGold text-cream font-sans text-xs uppercase tracking-[0.14em] font-medium shadow-sm transition"
+            >
+              Joyfully Attending
+            </button>
+            <button
+              id="attendNoBtn"
+              type="button"
+              aria-pressed="false"
+              class="py-3 px-3 rounded-xl border border-antiqueGold/40 bg-ivory/70 text-charcoal font-sans text-xs uppercase tracking-[0.14em] font-medium hover:bg-ivory transition"
+            >
+              Regretfully Decline
+            </button>
+          </div>
+        </div>
+
+        <!-- Guest Count -->
+        <div id="guestCountWrapper">
+          <label for="guestCountSelect" class="block font-sans text-[11px] uppercase tracking-[0.18em] text-charcoalSoft mb-1.5">
+            Number of Guests
+          </label>
+          <select
+            id="guestCountSelect"
+            name="guestCount"
+            class="w-full rounded-xl bg-ivory/80 focus:bg-cream border border-antiqueGold/45 focus:border-goldDeep px-4 py-3 font-editorial text-lg text-charcoal focus:outline-none transition"
+          >
+            <option value="1 Guest">1 Guest</option>
+            <option value="2 Guests" selected>2 Guests</option>
+            <option value="3 Guests">3 Guests</option>
+            <option value="4 Guests">4 Guests</option>
+            <option value="5 Guests">5 Guests</option>
+          </select>
+        </div>
+
+        <!-- Optional Note -->
+        <div>
+          <label for="guestNoteInput" class="block font-sans text-[11px] uppercase tracking-[0.18em] text-charcoalSoft mb-1.5">
+            Dietary Notes or Warm Wishes (Optional)
+          </label>
+          <textarea
+            id="guestNoteInput"
+            name="guestNote"
+            rows="2"
+            placeholder="Any dietary requirements or a note for Devinka & Dishan..."
+            class="w-full rounded-xl bg-ivory/80 focus:bg-cream border border-antiqueGold/45 focus:border-goldDeep px-4 py-2.5 font-editorial text-base text-charcoal placeholder:text-charcoalSoft/55 focus:outline-none transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- One-Tap WhatsApp RSVP CTA -->
+        <div class="pt-1 space-y-3">
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-full bg-gradient-to-r from-goldDeep via-antiqueGold to-goldDeep text-cream font-sans text-xs uppercase tracking-[0.18em] font-medium shadow-md hover:brightness-105 active:scale-[0.99] transition"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <span>Send RSVP via WhatsApp</span>
+          </button>
+
+          <a
+            id="directWhatsAppLink"
+            href="https://wa.me/94761520347?text=Hello%20Devinka!%20Warm%20greetings%20regarding%20your%20wedding%20on%20Saturday%2C%2026%20December%202026%20at%20The%20Dusk%20Lagoon%2C%20Negombo."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block text-center font-sans text-[11px] uppercase tracking-[0.16em] text-goldDeep hover:underline py-1"
+          >
+            Or Message Devinka Directly (0761520347)
+          </a>
+        </div>
+
+        <!-- Confirmation State Banner -->
+        <div
+          id="rsvpConfirmationCard"
+          class="hidden rounded-2xl bg-ivory border border-antiqueGold/50 p-4 text-center space-y-2"
+        >
+          <p class="font-display text-xs tracking-[0.2em] uppercase text-goldDeep font-semibold">
+            RSVP Prepared for WhatsApp
+          </p>
+          <p id="rsvpConfirmationSummary" class="font-editorial text-base text-charcoal"></p>
+          <a
+            id="rsvpReopenLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block font-sans text-[11px] uppercase tracking-[0.16em] text-goldDeep underline pt-1"
+          >
+            Open WhatsApp Chat Again
+          </a>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER WITH MONOGRAM & "SEAL ENVELOPE AGAIN" OPTION                  -->
+    <!-- ===================================================================== -->
+    <footer class="reveal-block pt-4 pb-8 text-center space-y-5">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-antiqueGold/45 bg-cream/85 shadow-sm">
+        <span class="font-display text-base tracking-[0.1em] foil-text font-semibold">D&amp;D</span>
+      </div>
+
+      <p class="font-editorial italic text-base text-charcoalSoft">
+        Saturday, 26 December 2026 &bull; The Dusk Lagoon, Negombo
+      </p>
+
+      <div>
+        <button
+          id="sealAgainBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream hover:bg-ivory border border-antiqueGold/45 text-charcoal font-sans text-[11px] uppercase tracking-[0.2em] shadow-sm active:scale-[0.98] transition"
+        >
+          <!-- Envelope Icon -->
+          <svg class="w-3.5 h-3.5 text-goldDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <polyline points="3 7 12 13 21 7" />
+          </svg>
+          <span>Seal Envelope Again</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // All 9 moments from "THE EVENING Unfolds" printed stationery card
+    const EVENING_TIMELINE = [
+      {
+        time: '4:45 PM',
+        title: 'Guest Arrivals',
+        icon: `<svg viewBox="0 0 36 28" class="w-8 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="8" r="3.2" />
+          <path d="M12.5 21v-2.2a5.5 5.5 0 0 1 11 0V21" />
+          <circle cx="8.5" cy="10" r="2.5" />
+          <path d="M4 21v-1.6a4.5 4.5 0 0 1 7.2-3.6" />
+          <circle cx="27.5" cy="10" r="2.5" />
+          <path d="M32 21v-1.6a4.5 4.5 0 0 0-7.2-3.6" />
+        </svg>`
+      },
+      {
+        time: '5:00 PM',
+        title: 'Live Cello, Cocktails & Canapés',
+        icon: `<svg viewBox="0 0 42 28" class="w-9 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="5.5" r="1.4" fill="currentColor" />
+          <path d="M11 7v8" />
+          <path d="M11 15c-2.6 0-4.2 1.8-4.2 4s1.6 3.5 4.2 3.5 4.2-1.3 4.2-3.5-1.6-4-4.2-4Z" />
+          <path d="M6.5 11.5l9 8" />
+          <path d="M23 7h11l-4.2 7.5a5.5 5.5 0 0 1-2.6 2.5V23m-3.2 0h6.4" />
+          <path d="M25 10.5h7" />
+        </svg>`
+      },
+      {
+        time: '5:30 PM',
+        title: 'Marriage Registration Ceremony',
+        icon: `<svg viewBox="0 0 36 28" class="w-8 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="14.5" cy="16.5" r="6.5" />
+          <circle cx="22.5" cy="16.5" r="6.5" />
+          <path d="M18.5 6.5l1.2 2.4 2.6.4-1.9 1.8.4 2.6-2.3-1.2-2.3 1.2.4-2.6-1.9-1.8 2.6-.4z" />
+        </svg>`
+      },
+      {
+        time: '5:45 PM',
+        title: 'Socialising and Photography',
+        icon: `<svg viewBox="0 0 36 28" class="w-8 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="8" width="24" height="15" rx="3" />
+          <path d="M12 8l1.6-3h8.8L24 8" />
+          <circle cx="18" cy="15.5" r="4.2" />
+        </svg>`
+      },
+      {
+        time: '7:00 – 7:30 PM',
+        title: 'Interactive Activities',
+        icon: `<svg viewBox="0 0 38 28" class="w-9 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="10" width="12" height="12" rx="2.5" transform="rotate(-12 11 16)" />
+          <circle cx="9" cy="14" r="1" fill="currentColor" />
+          <circle cx="13" cy="18" r="1" fill="currentColor" />
+          <rect x="20" y="7" width="12" height="12" rx="2.5" transform="rotate(14 26 13)" />
+          <circle cx="24" cy="11" r="1" fill="currentColor" />
+          <circle cx="28" cy="15" r="1" fill="currentColor" />
+        </svg>`
+      },
+      {
+        time: '7:30 PM',
+        title: 'Bar Opens & Live Band Begins',
+        icon: `<svg viewBox="0 0 36 28" class="w-8 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 21V8l13-3v13" />
+          <circle cx="10.5" cy="21" r="2.5" />
+          <circle cx="23.5" cy="18" r="2.5" />
+        </svg>`
+      },
+      {
+        time: '8:00 PM',
+        title: 'Dinner',
+        icon: `<svg viewBox="0 0 36 28" class="w-8 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 20h22" />
+          <path d="M9 20a9 9 0 0 1 18 0" />
+          <path d="M18 11V8.5" />
+          <path d="M14 6.5c0-1.5 1-2 1-3" />
+          <path d="M21 6.5c0-1.5 1-2 1-3" />
+        </svg>`
+      },
+      {
+        time: '9:00 PM',
+        title: 'Music, Dancing & Celebrations',
+        icon: `<svg viewBox="0 0 40 28" class="w-9 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="7.5" r="2" />
+          <path d="M16 9.5v6l-3 6.5m3-6.5l3 6.5M12 12.5h8" />
+          <circle cx="25" cy="8.5" r="1.8" />
+          <path d="M25 10.5l-2 5 2 6m2-6l2 6M22 13h6" />
+          <path d="M8 8v4M6 10h4M32 6v3M30.5 7.5h3" />
+        </svg>`
+      },
+      {
+        time: '10:00 PM\nOnwards',
+        title: 'A Little Thank-You,\nThen the Party Continues!',
+        icon: `<svg viewBox="0 0 38 28" class="w-9 h-6 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 8h7l-1 6.5a3.5 3.5 0 0 1-7 0L9 8Z" />
+          <path d="M12.5 18v5m-2.5 0h5" />
+          <path d="M22 8h7l1 6.5a3.5 3.5 0 0 1-7 0L22 8Z" />
+          <path d="M25.5 18v5m-2.5 0h5" />
+          <path d="M19 4v3M15.5 5.5l1.5 1.5M22.5 5.5L21 7" />
+        </svg>`
+      }
+    ];
+
+    /**
+     * Romantic Web Audio API arrangement:
+     * - Warm harp / music-box arpeggio in D major
+     * - Soft sustained pad chords
+     * - Gentle cello-like bass line
+     * Automatically starts when the wax-sealed envelope is tapped or when toggled on.
+     */
+    const RomanticWeddingMusic = (() => {
+      let playing = false;
+      let ctx = null;
+      let masterGain = null;
+      let loopTimer = null;
+      let barIndex = 0;
+
+      // Four romantic D-major progression bars: [bassHz, chordHzArray, arpeggioNotesHz]
+      const PROGRESSION = [
+        {
+          // Dmaj7
+          bass: 73.42, // D2
+          pad: [293.66, 369.99, 440.0, 554.37], // D4, F#4, A4, C#5
+          arp: [587.33, 739.99, 880.0, 1108.73, 880.0, 739.99]
+        },
+        {
+          // Bm7
+          bass: 61.74, // B1
+          pad: [246.94, 293.66, 369.99, 440.0], // B3, D4, F#4, A4
+          arp: [493.88, 587.33, 739.99, 880.0, 739.99, 587.33]
+        },
+        {
+          // Gmaj7
+          bass: 98.0, // G2
+          pad: [196.0, 293.66, 369.99, 493.88], // G3, D4, F#4, B4
+          arp: [392.0, 587.33, 739.99, 987.77, 739.99, 587.33]
+        },
+        {
+          // A6 / A
+          bass: 55.0, // A1
+          pad: [220.0, 277.18, 329.63, 440.0], // A3, C#4, E4, A4
+          arp: [440.0, 554.37, 659.25, 880.0, 659.25, 554.37]
+        }
+      ];
+
+      function ensureAudioGraph() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+
+          if (!ctx) {
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            masterGain.connect(ctx.destination);
+          }
+
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+
+          return ctx;
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      // Gentle cello-like bowed bass note
+      function scheduleCelloNote(audioCtx, freq, startTime, durationSec) {
+        try {
+          const osc = audioCtx.createOscillator();
+          const warmth = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const env = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          warmth.type = 'sine';
+          warmth.frequency.setValueAtTime(freq * 2, startTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(240, startTime);
+          filter.frequency.linearRampToValueAtTime(340, startTime + durationSec * 0.45);
+          filter.frequency.linearRampToValueAtTime(190, startTime + durationSec);
+
+          const warmthGain = audioCtx.createGain();
+          warmthGain.gain.setValueAtTime(0.25, startTime);
+
+          env.gain.setValueAtTime(0.0001, startTime);
+          env.gain.linearRampToValueAtTime(0.085, startTime + 0.35);
+          env.gain.setValueAtTime(0.075, startTime + Math.max(0.36, durationSec - 0.35));
+          env.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+          osc.connect(filter);
+          warmth.connect(warmthGain);
+          warmthGain.connect(filter);
+          filter.connect(env);
+          env.connect(masterGain);
+
+          osc.start(startTime);
+          warmth.start(startTime);
+          osc.stop(startTime + durationSec + 0.05);
+          warmth.stop(startTime + durationSec + 0.05);
+        } catch (_err) {
+          // Safe fallback if audio scheduling fails
+        }
+      }
+
+      // Soft sustained pad chord
+      function schedulePadChord(audioCtx, freqs, startTime, durationSec) {
+        try {
+          freqs.forEach((f) => {
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const env = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, startTime);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(950, startTime);
+
+            env.gain.setValueAtTime(0.0001, startTime);
+            env.gain.linearRampToValueAtTime(0.022, startTime + 0.55);
+            env.gain.setValueAtTime(0.02, startTime + Math.max(0.56, durationSec - 0.5));
+            env.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+            osc.connect(filter);
+            filter.connect(env);
+            env.connect(masterGain);
+
+            osc.start(startTime);
+            osc.stop(startTime + durationSec + 0.05);
+          });
+        } catch (_err) {
+          // Safe fallback
+        }
+      }
+
+      // Harp / music-box plucked note
+      function scheduleHarpNote(audioCtx, freq, startTime, durationSec) {
+        try {
+          const fundamental = audioCtx.createOscillator();
+          const chime = audioCtx.createOscillator();
+          const env = audioCtx.createGain();
+          const chimeGain = audioCtx.createGain();
+
+          fundamental.type = 'sine';
+          fundamental.frequency.setValueAtTime(freq, startTime);
+
+          chime.type = 'triangle';
+          chime.frequency.setValueAtTime(freq * 2, startTime);
+
+          chimeGain.gain.setValueAtTime(0.18, startTime);
+          chimeGain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec * 0.45);
+
+          env.gain.setValueAtTime(0.0001, startTime);
+          env.gain.linearRampToValueAtTime(0.045, startTime + 0.02);
+          env.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+          fundamental.connect(env);
+          chime.connect(chimeGain);
+          chimeGain.connect(env);
+          env.connect(masterGain);
+
+          fundamental.start(startTime);
+          chime.start(startTime);
+          fundamental.stop(startTime + durationSec + 0.05);
+          chime.stop(startTime + durationSec + 0.05);
+        } catch (_err) {
+          // Safe fallback
+        }
+      }
+
+      function scheduleBar(barData, barStartTime) {
+        const audioCtx = ensureAudioGraph();
+        if (!audioCtx || !playing) return;
+
+        const barDuration = 3.0; // 3 seconds per bar (waltz-like romantic feel)
+        scheduleCelloNote(audioCtx, barData.bass, barStartTime, barDuration);
+        schedulePadChord(audioCtx, barData.pad, barStartTime, barDuration);
+
+        const stepDuration = barDuration / barData.arp.length;
+        barData.arp.forEach((noteFreq, idx) => {
+          scheduleHarpNote(audioCtx, noteFreq, barStartTime + idx * stepDuration, stepDuration * 1.65);
+        });
+      }
+
+      function runLoop() {
+        if (!playing) return;
+        const audioCtx = ensureAudioGraph();
+        if (!audioCtx) return;
+
+        const barDurationMs = 3000;
+        const currentBar = PROGRESSION[barIndex % PROGRESSION.length];
+        scheduleBar(currentBar, audioCtx.currentTime + 0.04);
+        barIndex += 1;
+
+        loopTimer = setTimeout(runLoop, barDurationMs);
+      }
+
+      function syncToggleUi(isPlaying) {
+        const btn = document.getElementById('audioToggleBtn');
+        const label = document.getElementById('audioLabel');
+        const iconPaused = document.getElementById('audioIconPaused');
+        const iconPlaying = document.getElementById('audioIconPlaying');
+        if (!btn || !label || !iconPaused || !iconPlaying) return;
+
+        btn.setAttribute('aria-pressed', String(isPlaying));
+        label.textContent = isPlaying ? 'Pause Music' : 'Play Music';
+        iconPaused.classList.toggle('hidden', isPlaying);
+        iconPlaying.classList.toggle('hidden', !isPlaying);
+      }
+
+      function start() {
+        const audioCtx = ensureAudioGraph();
+        if (!audioCtx || !masterGain) return false;
+
+        if (playing) {
+          syncToggleUi(true);
+          return true;
+        }
+
+        playing = true;
+        syncToggleUi(true);
+
+        if (loopTimer) {
+          clearTimeout(loopTimer);
+          loopTimer = null;
+        }
+
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 0.6);
+
+        runLoop();
+        return true;
+      }
+
+      function stop() {
+        playing = false;
+        syncToggleUi(false);
+
+        if (loopTimer) {
+          clearTimeout(loopTimer);
+          loopTimer = null;
+        }
+
+        try {
+          if (ctx && masterGain) {
+            masterGain.gain.cancelScheduledValues(ctx.currentTime);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), ctx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+          }
+        } catch (_err) {
+          // Safe fallback
+        }
+      }
+
+      function toggle() {
+        if (playing) {
+          stop();
+          return false;
+        }
+        return start();
+      }
+
+      function isPlaying() {
+        return playing;
+      }
+
+      return { start, stop, toggle, isPlaying };
+    })();
+
+    function renderEveningTimeline() {
+      const list = document.getElementById('eveningTimelineList');
+      if (!list) return;
+
+      list.innerHTML = EVENING_TIMELINE.map((item) => {
+        const timeFormatted = item.time.replace('\n', '<br />');
+        const titleFormatted = item.title.replace('\n', '<br />');
+        return `
+          <li class="grid grid-cols-[37%_1fr] sm:grid-cols-[34%_1fr] items-center gap-3">
+            <div class="flex items-center justify-between pr-2 relative">
+              <span class="font-display text-xs sm:text-[13px] tracking-wider text-charcoal font-medium leading-tight text-left">
+                ${timeFormatted}
+              </span>
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-cream border-[1.8px] border-antiqueGold shrink-0 -mr-[15.5px] z-10"
+                aria-hidden="true"
+              ></span>
+            </div>
+            <div class="flex items-center gap-3 pl-3">
+              ${item.icon}
+              <span class="font-editorial text-base sm:text-[17px] text-charcoal leading-snug text-left">
+                ${titleFormatted}
+              </span>
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function revealVisibleBlocks() {
+      const blocks = document.querySelectorAll('#editorialStory .reveal-block');
+      const vh = window.innerHeight || 800;
+      blocks.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.94) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    function initEnvelopeSequence() {
+      const envelopeHero = document.getElementById('envelopeHero');
+      const envelopeShell = document.getElementById('envelopeShell');
+      const envelopeFlap3D = document.getElementById('envelopeFlap3D');
+      const waxSealMedallion = document.getElementById('waxSealMedallion');
+      const emergingCard = document.getElementById('emergingCard');
+      const tapPrompt = document.getElementById('tapPrompt');
+      const tapToOpenTrigger = document.getElementById('tapToOpenTrigger');
+      const editorialStory = document.getElementById('editorialStory');
+      const openedNavActions = document.getElementById('openedNavActions');
+      const sealAgainBtn = document.getElementById('sealAgainBtn');
+
+      let transitioning = false;
+
+      function unsealAndOpen() {
+        if (transitioning) return;
+        transitioning = true;
+
+        RomanticWeddingMusic.start();
+        waxSealMedallion.classList.add('is-unsealed');
+        tapPrompt.style.opacity = '0';
+
+        setTimeout(() => {
+          envelopeFlap3D.classList.add('is-lifted');
+          emergingCard.classList.add('is-emerging');
+        }, 190);
+
+        setTimeout(() => {
+          envelopeShell.classList.add('is-dismissed');
+          setTimeout(() => {
+            envelopeHero.classList.add('hidden');
+            editorialStory.classList.remove('hidden');
+            openedNavActions.classList.remove('hidden');
+            openedNavActions.classList.add('flex');
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            requestAnimationFrame(() => {
+              revealVisibleBlocks();
+              transitioning = false;
+            });
+          }, 420);
+        }, 720);
+      }
+
+      function sealEnvelopeAgain() {
+        if (transitioning) return;
+        transitioning = true;
+
+        document.querySelectorAll('#editorialStory .reveal-block').forEach((el) => {
+          el.classList.remove('is-visible');
+        });
+        openedNavActions.classList.add('hidden');
+        openedNavActions.classList.remove('flex');
+
+        setTimeout(() => {
+          editorialStory.classList.add('hidden');
+          envelopeHero.classList.remove('hidden');
+
+          envelopeShell.classList.remove('is-dismissed');
+          envelopeFlap3D.classList.remove('is-lifted');
+          waxSealMedallion.classList.remove('is-unsealed');
+          emergingCard.classList.remove('is-emerging');
+          tapPrompt.style.opacity = '1';
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          transitioning = false;
+        }, 260);
+      }
+
+      envelopeShell.addEventListener('click', unsealAndOpen);
+      tapToOpenTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unsealAndOpen();
+      });
+
+      envelopeShell.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          unsealAndOpen();
+        }
+      });
+
+      sealAgainBtn.addEventListener('click', sealEnvelopeAgain);
+
+      window.addEventListener('scroll', revealVisibleBlocks, { passive: true });
+      window.addEventListener('resize', revealVisibleBlocks, { passive: true });
+    }
+
+    function initAudioToggle() {
+      const btn = document.getElementById('audioToggleBtn');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        RomanticWeddingMusic.toggle();
+      });
+    }
+
+    function initCountdownTimer() {
+      // Saturday, 26 December 2026 at 4:30 PM (+05:30 Sri Lanka Time)
+      const targetMs = new Date('2026-12-26T16:30:00+05:30').getTime();
+      const daysEl = document.getElementById('daysVal');
+      const hoursEl = document.getElementById('hoursVal');
+      const minsEl = document.getElementById('minsVal');
+      const secsEl = document.getElementById('secsVal');
+      const captionEl = document.getElementById('countdownCaption');
+
+      function tick() {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minsEl.textContent = '00';
+          secsEl.textContent = '00';
+          captionEl.textContent = 'Celebrating Devinka & Dishan at The Dusk Lagoon!';
+          return;
+        }
+
+        const totalSecs = Math.floor(diff / 1000);
+        const d = Math.floor(totalSecs / 86400);
+        const h = Math.floor((totalSecs % 86400) / 3600);
+        const m = Math.floor((totalSecs % 3600) / 60);
+        const s = totalSecs % 60;
+
+        daysEl.textContent = String(d).padStart(2, '0');
+        hoursEl.textContent = String(h).padStart(2, '0');
+        minsEl.textContent = String(m).padStart(2, '0');
+        secsEl.textContent = String(s).padStart(2, '0');
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function initRsvpBuilder() {
+      const form = document.getElementById('rsvpForm');
+      const yesBtn = document.getElementById('attendYesBtn');
+      const noBtn = document.getElementById('attendNoBtn');
+      const guestCountWrapper = document.getElementById('guestCountWrapper');
+      const guestNameInput = document.getElementById('guestNameInput');
+      const guestCountSelect = document.getElementById('guestCountSelect');
+      const guestNoteInput = document.getElementById('guestNoteInput');
+      const confirmCard = document.getElementById('rsvpConfirmationCard');
+      const confirmSummary = document.getElementById('rsvpConfirmationSummary');
+      const reopenLink = document.getElementById('rsvpReopenLink');
+
+      let attending = true;
+
+      function setAttendanceState(isAttending) {
+        attending = isAttending;
+        yesBtn.setAttribute('aria-pressed', String(isAttending));
+        noBtn.setAttribute('aria-pressed', String(!isAttending));
+
+        if (isAttending) {
+          yesBtn.className = 'py-3 px-3 rounded-xl border border-antiqueGold bg-antiqueGold text-cream font-sans text-xs uppercase tracking-[0.14em] font-medium shadow-sm transition';
+          noBtn.className = 'py-3 px-3 rounded-xl border border-antiqueGold/40 bg-ivory/70 text-charcoal font-sans text-xs uppercase tracking-[0.14em] font-medium hover:bg-ivory transition';
+          guestCountWrapper.classList.remove('hidden');
+        } else {
+          noBtn.className = 'py-3 px-3 rounded-xl border border-antiqueGold bg-antiqueGold text-cream font-sans text-xs uppercase tracking-[0.14em] font-medium shadow-sm transition';
+          yesBtn.className = 'py-3 px-3 rounded-xl border border-antiqueGold/40 bg-ivory/70 text-charcoal font-sans text-xs uppercase tracking-[0.14em] font-medium hover:bg-ivory transition';
+          guestCountWrapper.classList.add('hidden');
+        }
+      }
+
+      yesBtn.addEventListener('click', () => setAttendanceState(true));
+      noBtn.addEventListener('click', () => setAttendanceState(false));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const name = guestNameInput.value.trim();
+          if (!name) return;
+
+          const statusText = attending ? 'Joyfully Attending' : 'Regretfully Declining';
+          const guestsText = attending ? `\nGuests: ${guestCountSelect.value}` : '';
+          const noteRaw = guestNoteInput.value.trim();
+          const noteText = noteRaw ? `\nNote: ${noteRaw}` : '';
+
+          const message =
+            `Hello Devinka! RSVP for Devinka & Dishan's Wedding (Saturday, 26 December 2026 at 4:30 PM, The Dusk Lagoon, Negombo):\n` +
+            `Name: ${name}\n` +
+            `Response: ${statusText}${guestsText}${noteText}`;
+
+          const whatsappUrl = `https://wa.me/94761520347?text=${encodeURIComponent(message)}`;
+
+          confirmSummary.textContent = `${name} — ${statusText}${attending ? ` (${guestCountSelect.value})` : ''}.`;
+          reopenLink.href = whatsappUrl;
+          confirmCard.classList.remove('hidden');
+
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        } catch (_err) {
+          confirmSummary.textContent = 'Please use the direct WhatsApp link above to message Devinka on 0761520347.';
+          confirmCard.classList.remove('hidden');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderEveningTimeline();
+      initEnvelopeSequence();
+      initAudioToggle();
+      initCountdownTimer();
+      initRsvpBuilder();
+    });
+  </script>
+</body>
+</html>
